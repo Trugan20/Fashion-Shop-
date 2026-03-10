@@ -1,0 +1,71 @@
+@startuml Hinh_2_8_SequenceDiagram_VNPay
+!theme plain
+title Biểu đồ tuần tự - Quy trình thanh toán VNPay
+
+skinparam sequenceMessageAlign center
+
+actor "Khách hàng" as Customer
+participant "Browser" as Browser
+participant "CheckoutController" as Checkout
+participant "VNPayService" as VNPay
+participant "OrderService" as OrderSvc
+database "Database" as DB
+participant "VNPay Gateway" as Gateway
+
+Customer -> Browser: Chọn thanh toán VNPay
+Browser -> Checkout: POST /checkout/vnpay
+
+Checkout -> OrderSvc: createPendingOrder(data)
+OrderSvc -> DB: Insert Order (status: pending_payment)
+DB --> OrderSvc: Order ID
+OrderSvc --> Checkout: Order
+
+Checkout -> VNPay: createPaymentUrl(order)
+VNPay -> VNPay: generateSecureHash()
+VNPay --> Checkout: VNPay Payment URL
+
+Checkout --> Browser: Redirect to VNPay
+Browser --> Customer: Chuyển đến trang VNPay
+
+Customer -> Gateway: Nhập thông tin thẻ
+Gateway -> Gateway: Xử lý thanh toán
+
+alt Thanh toán thành công
+    Gateway --> Browser: Redirect to callback URL
+    Browser -> Checkout: GET /checkout/vnpay-return?vnp_params
+    
+    Checkout -> VNPay: verifyCallback(params)
+    VNPay -> VNPay: validateSecureHash()
+    VNPay --> Checkout: Valid
+    
+    Checkout -> OrderSvc: updatePaymentStatus(orderId, 'paid')
+    OrderSvc -> DB: Update Order status
+    OrderSvc -> OrderSvc: sendConfirmationEmail()
+    OrderSvc --> Checkout: Success
+    
+    Checkout --> Browser: Order success page
+    Browser --> Customer: "Đặt hàng thành công!"
+    
+else Thanh toán thất bại
+    Gateway --> Browser: Redirect to callback (failed)
+    Browser -> Checkout: GET /checkout/vnpay-return?error
+    
+    Checkout -> OrderSvc: updatePaymentStatus(orderId, 'failed')
+    OrderSvc -> DB: Update Order status = cancelled
+    
+    Checkout --> Browser: Payment failed page
+    Browser --> Customer: "Thanh toán thất bại"
+end
+
+note over Gateway
+  VNPay IPN Callback
+  (Server-to-Server)
+end note
+
+Gateway -> Checkout: POST /checkout/vnpay-ipn
+Checkout -> VNPay: verifyIPN(params)
+VNPay --> Checkout: Valid
+Checkout -> OrderSvc: confirmPayment(orderId)
+Checkout --> Gateway: {"RspCode": "00"}
+
+@enduml

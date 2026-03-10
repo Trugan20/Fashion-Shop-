@@ -1,0 +1,75 @@
+@startgantt
+<style>
+ganttDiagram {
+    task {
+        FontName Arial
+        FontSize 11
+        FontColor white
+        BackGroundColor #8B5CF6
+        LineColor #6D28D9
+    }
+    milestone {
+        FontColor #7C3AED
+        FontSize 12
+        FontStyle bold
+        BackGroundColor #7C3AED
+        LineColor #7C3AED
+    }
+    separator {
+        FontColor #4C1D95
+        BackGroundColor #EDE9FE
+        LineColor #C4B5FD
+    }
+    timeline {
+        BackgroundColor #F5F3FF
+    }
+    closed {
+        BackgroundColor #E9D5FF
+    }
+}
+</style>
+
+title Hình 3.1: Biểu đồ Gantt - Kế hoạch dự án Fashion Shop
+printscale daily zoom 1.5
+Project starts 2026-01-06
+saturday are closed
+sunday are closed
+
+-- Tuần 1: Setup & Database (06-12/01) --
+[Setup môi trường] lasts 3 days and is colored in #A78BFA
+[Thiết kế Database] lasts 5 days and is colored in #8B5CF6
+[Tạo Models] lasts 5 days and is colored in #7C3AED
+
+-- Tuần 2: Auth & Product (13-19/01) --
+[Authentication] lasts 5 days and is colored in #8B5CF6
+[CRUD Product] lasts 5 days and is colored in #7C3AED
+[Category & Brand] lasts 5 days and is colored in #6D28D9
+
+-- Tuần 3: Cart & Review (20-26/01) --
+[API Sanctum] lasts 5 days and is colored in #8B5CF6
+[Product Images] lasts 5 days and is colored in #7C3AED
+[Cart & Checkout] lasts 5 days and is colored in #6D28D9
+[Review & Wishlist] lasts 5 days and is colored in #5B21B6
+
+-- Tuần 4: VNPay & Dashboard (27/01-02/02) --
+[Testing Auth] lasts 5 days and is colored in #8B5CF6
+[Testing Product] lasts 5 days and is colored in #7C3AED
+[VNPay & Coupon] lasts 5 days and is colored in #6D28D9
+[Blog & Dashboard] lasts 5 days and is colored in #5B21B6
+
+-- Tuần 5: Testing & Documentation (03-09/02) --
+[Documentation] lasts 5 days and is colored in #A78BFA
+[Bug fixes] lasts 5 days and is colored in #A78BFA
+[Testing Order] lasts 5 days and is colored in #A78BFA
+[Testing Admin] lasts 5 days and is colored in #A78BFA
+[Báo cáo cuối kỳ] lasts 2 days and is colored in #4C1D95
+
+legend right
+  |<#8B5CF6> Lữ Trung Anh |
+  |<#7C3AED> Phạm Gia Bách |
+  |<#6D28D9> Bùi Quang Đức |
+  |<#5B21B6> Dương Thiện Hùng |
+  |<#A78BFA> Cả nhóm |
+endlegend
+
+@endgantt

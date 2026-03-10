@@ -1,0 +1,260 @@
+@startuml Hinh_2_18_ERD
+!theme plain
+title Hình 2.18: Sơ đồ quan hệ thực thể (ERD) - Fashion Shop Database
+
+skinparam linetype ortho
+skinparam class {
+    BackgroundColor White
+    BorderColor #333333
+    ArrowColor #666666
+}
+
+' ===== USER & AUTH =====
+entity "users" as users {
+    * **id** : bigint <<PK>>
+    --
+    name : varchar(255)
+    email : varchar(255) <<unique>>
+    password : varchar(255)
+    phone : varchar(20)
+    avatar : varchar(255)
+    is_active : boolean
+    email_verified_at : timestamp
+    created_at : timestamp
+    updated_at : timestamp
+}
+
+entity "addresses" as addresses {
+    * **id** : bigint <<PK>>
+    --
+    # user_id : bigint <<FK>>
+    name : varchar(255)
+    phone : varchar(20)
+    address_line : text
+    city : varchar(100)
+    district : varchar(100)
+    ward : varchar(100)
+    is_default : boolean
+    created_at : timestamp
+}
+
+' ===== PRODUCT MANAGEMENT =====
+entity "categories" as categories {
+    * **id** : bigint <<PK>>
+    --
+    # parent_id : bigint <<FK>>
+    name : varchar(255)
+    slug : varchar(255) <<unique>>
+    image : varchar(255)
+    description : text
+    is_active : boolean
+    created_at : timestamp
+}
+
+entity "brands" as brands {
+    * **id** : bigint <<PK>>
+    --
+    name : varchar(255)
+    slug : varchar(255) <<unique>>
+    logo : varchar(255)
+    description : text
+    is_active : boolean
+    created_at : timestamp
+}
+
+entity "products" as products {
+    * **id** : bigint <<PK>>
+    --
+    # category_id : bigint <<FK>>
+    # brand_id : bigint <<FK>>
+    name : varchar(255)
+    slug : varchar(255) <<unique>>
+    description : text
+    price : decimal(12,2)
+    is_active : boolean
+    is_featured : boolean
+    created_at : timestamp
+}
+
+entity "product_variants" as variants {
+    * **id** : bigint <<PK>>
+    --
+    # product_id : bigint <<FK>>
+    color : varchar(50)
+    size : varchar(20)
+    sku : varchar(50) <<unique>>
+    price : decimal(12,2)
+    stock : int
+    created_at : timestamp
+}
+
+entity "product_images" as product_images {
+    * **id** : bigint <<PK>>
+    --
+    # product_id : bigint <<FK>>
+    image_path : varchar(255)
+    is_primary : boolean
+    sort_order : int
+}
+
+entity "tags" as tags {
+    * **id** : bigint <<PK>>
+    --
+    name : varchar(100)
+    slug : varchar(100) <<unique>>
+}
+
+entity "product_tag" as product_tag {
+    * **id** : bigint <<PK>>
+    --
+    # product_id : bigint <<FK>>
+    # tag_id : bigint <<FK>>
+}
+
+' ===== SHOPPING =====
+entity "carts" as carts {
+    * **id** : bigint <<PK>>
+    --
+    # user_id : bigint <<FK>>
+    session_id : varchar(255)
+    created_at : timestamp
+}
+
+entity "cart_items" as cart_items {
+    * **id** : bigint <<PK>>
+    --
+    # cart_id : bigint <<FK>>
+    # product_id : bigint <<FK>>
+    # variant_id : bigint <<FK>>
+    quantity : int
+    price : decimal(12,2)
+}
+
+entity "orders" as orders {
+    * **id** : bigint <<PK>>
+    --
+    # user_id : bigint <<FK>>
+    # address_id : bigint <<FK>>
+    # coupon_id : bigint <<FK>>
+    order_number : varchar(50) <<unique>>
+    subtotal : decimal(12,2)
+    discount : decimal(12,2)
+    shipping_fee : decimal(12,2)
+    total : decimal(12,2)
+    status : enum
+    payment_method : enum
+    payment_status : enum
+    notes : text
+    cancelled_at : timestamp
+    created_at : timestamp
+}
+
+entity "order_items" as order_items {
+    * **id** : bigint <<PK>>
+    --
+    # order_id : bigint <<FK>>
+    # product_id : bigint <<FK>>
+    # variant_id : bigint <<FK>>
+    product_name : varchar(255)
+    variant_info : varchar(100)
+    quantity : int
+    price : decimal(12,2)
+    total : decimal(12,2)
+}
+
+' ===== COUPONS =====
+entity "coupons" as coupons {
+    * **id** : bigint <<PK>>
+    --
+    code : varchar(50) <<unique>>
+    type : enum
+    value : decimal(12,2)
+    min_order : decimal(12,2)
+    max_uses : int
+    used_count : int
+    starts_at : date
+    expires_at : date
+    is_active : boolean
+}
+
+entity "coupon_users" as coupon_users {
+    * **id** : bigint <<PK>>
+    --
+    # coupon_id : bigint <<FK>>
+    # user_id : bigint <<FK>>
+    used_at : timestamp
+}
+
+' ===== REVIEWS & WISHLIST =====
+entity "reviews" as reviews {
+    * **id** : bigint <<PK>>
+    --
+    # user_id : bigint <<FK>>
+    # product_id : bigint <<FK>>
+    rating : tinyint
+    comment : text
+    is_approved : boolean
+    created_at : timestamp
+}
+
+entity "review_images" as review_images {
+    * **id** : bigint <<PK>>
+    --
+    # review_id : bigint <<FK>>
+    image_path : varchar(255)
+}
+
+entity "wishlists" as wishlists {
+    * **id** : bigint <<PK>>
+    --
+    # user_id : bigint <<FK>>
+    # product_id : bigint <<FK>>
+    created_at : timestamp
+}
+
+' ===== BLOG =====
+entity "blogs" as blogs {
+    * **id** : bigint <<PK>>
+    --
+    title : varchar(255)
+    slug : varchar(255) <<unique>>
+    content : text
+    image : varchar(255)
+    is_published : boolean
+    published_at : timestamp
+    created_at : timestamp
+}
+
+' ===== RELATIONSHIPS =====
+users ||--o{ addresses : "has many"
+users ||--o| carts : "has one"
+users ||--o{ orders : "has many"
+users ||--o{ reviews : "has many"
+users ||--o{ wishlists : "has many"
+users ||--o{ coupon_users : "has many"
+
+categories ||--o{ products : "has many"
+categories ||--o{ categories : "parent"
+brands ||--o{ products : "has many"
+
+products ||--o{ variants : "has many"
+products ||--o{ product_images : "has many"
+products ||--o{ reviews : "has many"
+products ||--o{ wishlists : "has many"
+products }o--o{ tags : "many-to-many"
+
+carts ||--o{ cart_items : "has many"
+cart_items }o--|| products : "belongs to"
+cart_items }o--o| variants : "belongs to"
+
+orders ||--o{ order_items : "has many"
+orders }o--o| addresses : "belongs to"
+orders }o--o| coupons : "belongs to"
+order_items }o--|| products : "belongs to"
+order_items }o--o| variants : "belongs to"
+
+coupons ||--o{ coupon_users : "has many"
+
+reviews ||--o{ review_images : "has many"
+
+@enduml

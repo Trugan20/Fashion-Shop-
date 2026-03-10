@@ -1,0 +1,55 @@
+@startuml Hinh_2_7_SequenceDiagram_Checkout
+!theme plain
+title  Biểu đồ tuần tự - Quy trình đặt hàng
+
+skinparam sequenceMessageAlign center
+
+actor "Khách hàng" as Customer
+participant "Browser" as Browser
+participant "CartController" as Cart
+participant "CheckoutController" as Checkout
+participant "OrderService" as OrderSvc
+participant "CouponService" as CouponSvc
+database "Database" as DB
+
+Customer -> Browser: Xem giỏ hàng
+Browser -> Cart: GET /cart
+Cart -> DB: getCartItems(userId)
+DB --> Cart: Cart items
+Cart --> Browser: Hiển thị giỏ hàng
+Browser --> Customer: Danh sách sản phẩm
+
+Customer -> Browser: Click "Thanh toán"
+Browser -> Checkout: GET /checkout
+Checkout -> DB: getAddresses(userId)
+DB --> Checkout: Danh sách địa chỉ
+Checkout --> Browser: Form checkout
+Browser --> Customer: Hiển thị form
+
+Customer -> Browser: Chọn địa chỉ, nhập mã giảm giá
+Browser -> Checkout: POST /checkout/apply-coupon
+
+Checkout -> CouponSvc: validateCoupon(code)
+alt Mã hợp lệ
+    CouponSvc --> Checkout: Discount amount
+    Checkout --> Browser: Cập nhật tổng tiền
+else Mã không hợp lệ
+    CouponSvc --> Checkout: Error
+    Checkout --> Browser: "Mã giảm giá không hợp lệ"
+end
+
+Customer -> Browser: Chọn phương thức thanh toán (COD)
+Browser -> Checkout: POST /checkout/place-order
+
+Checkout -> OrderSvc: createOrder(data)
+OrderSvc -> DB: Insert Order
+DB --> OrderSvc: Order ID
+OrderSvc -> DB: Insert OrderItems
+OrderSvc -> DB: clearCart(userId)
+OrderSvc -> OrderSvc: sendConfirmationEmail()
+OrderSvc --> Checkout: Order created
+
+Checkout --> Browser: Redirect to Order Success
+Browser --> Customer: Trang xác nhận đơn hàng
+
+@enduml

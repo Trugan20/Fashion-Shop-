@@ -1,0 +1,35 @@
+<mxfile host="app.diagrams.net" version="22.1.0">
+  <diagram name="UC04 - Quản lý đơn hàng" id="uc04">
+    <mxGraphModel dx="900" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="583">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t" value="&lt;b&gt;Hình 2.5: UC04 - Quản lý đơn hàng (Admin)&lt;/b&gt;" style="text;html=1;align=center;fontSize=14;" vertex="1" parent="1"><mxGeometry x="230" y="20" width="350" height="30" as="geometry"/></mxCell>
+        <mxCell id="sys" value="Fashion Shop - Admin Panel" style="rounded=0;fillColor=#f5f5f5;strokeColor=#666;verticalAlign=top;fontSize=12;" vertex="1" parent="1"><mxGeometry x="160" y="60" width="480" height="360" as="geometry"/></mxCell>
+        <mxCell id="a" value="Admin" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="50" y="180" width="40" height="60" as="geometry"/></mxCell>
+        <mxCell id="e" value="Email System" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="720" y="180" width="40" height="60" as="geometry"/></mxCell>
+        <mxCell id="u1" value="&lt;b&gt;Quản lý đơn hàng&lt;/b&gt;" style="ellipse;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="310" y="90" width="140" height="55" as="geometry"/></mxCell>
+        <mxCell id="u2" value="Xem danh sách ĐH" style="ellipse;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="200" y="170" width="120" height="45" as="geometry"/></mxCell>
+        <mxCell id="u3" value="Xem chi tiết ĐH" style="ellipse;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="350" y="170" width="110" height="45" as="geometry"/></mxCell>
+        <mxCell id="u4" value="Cập nhật trạng thái" style="ellipse;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="490" y="170" width="120" height="45" as="geometry"/></mxCell>
+        <mxCell id="u5" value="Lọc theo trạng thái" style="ellipse;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="200" y="250" width="120" height="45" as="geometry"/></mxCell>
+        <mxCell id="u6" value="Tìm kiếm đơn hàng" style="ellipse;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="200" y="320" width="120" height="45" as="geometry"/></mxCell>
+        <mxCell id="u7" value="Gửi thông báo KH" style="ellipse;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="490" y="250" width="120" height="45" as="geometry"/></mxCell>
+        <mxCell id="u8" value="Hủy đơn hàng" style="ellipse;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="350" y="250" width="110" height="45" as="geometry"/></mxCell>
+        <mxCell id="u9" value="Xuất báo cáo" style="ellipse;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="350" y="320" width="110" height="45" as="geometry"/></mxCell>
+        <mxCell id="c1" style="endArrow=none;" edge="1" parent="1" source="a" target="u1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="c2" style="endArrow=none;" edge="1" parent="1" source="e" target="u7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i1" value="«include»" style="endArrow=open;dashed=1;fontSize=9;" edge="1" parent="1" source="u1" target="u2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1" value="«extend»" style="endArrow=open;dashed=1;fontSize=9;" edge="1" parent="1" source="u3" target="u1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="«extend»" style="endArrow=open;dashed=1;fontSize=9;" edge="1" parent="1" source="u4" target="u1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="«extend»" style="endArrow=open;dashed=1;fontSize=9;" edge="1" parent="1" source="u5" target="u2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="«extend»" style="endArrow=open;dashed=1;fontSize=9;" edge="1" parent="1" source="u6" target="u2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i2" value="«include»" style="endArrow=open;dashed=1;fontSize=9;" edge="1" parent="1" source="u4" target="u7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="«extend»" style="endArrow=open;dashed=1;fontSize=9;" edge="1" parent="1" source="u8" target="u1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="«extend»" style="endArrow=open;dashed=1;fontSize=9;" edge="1" parent="1" source="u9" target="u1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n1" value="&lt;b&gt;Pre:&lt;/b&gt; Admin đã đăng nhập" style="shape=note;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1"><mxGeometry x="500" y="80" width="130" height="35" as="geometry"/></mxCell>
+        <mxCell id="leg" value="&lt;b&gt;Trạng thái ĐH:&lt;/b&gt;&#xa;Pending → Processing&#xa;→ Shipping → Delivered&#xa;hoặc Cancelled" style="shape=note;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=5;" vertex="1" parent="1"><mxGeometry x="490" y="320" width="130" height="65" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

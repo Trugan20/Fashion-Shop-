@@ -1,0 +1,74 @@
+@startuml Hinh_2_9_SequenceDiagram_AddProduct
+!theme plain
+title Biểu đồ tuần tự - Quy trình thêm sản phẩm mới (Admin)
+
+skinparam sequenceMessageAlign center
+
+actor "Admin" as Admin
+participant "Browser" as Browser
+participant "ProductController" as ProductCtrl
+participant "ProductService" as ProductSvc
+participant "MediaLibrary" as Media
+database "Database" as DB
+
+Admin -> Browser: Truy cập Admin Panel > Sản phẩm
+Browser -> ProductCtrl: GET /admin/products
+ProductCtrl -> DB: getProducts(paginated)
+DB --> ProductCtrl: Products list
+ProductCtrl --> Browser: Danh sách sản phẩm
+Browser --> Admin: Hiển thị danh sách
+
+Admin -> Browser: Click "Thêm sản phẩm"
+Browser -> ProductCtrl: GET /admin/products/create
+ProductCtrl -> DB: getCategories()
+ProductCtrl -> DB: getBrands()
+DB --> ProductCtrl: Categories, Brands
+ProductCtrl --> Browser: Form thêm sản phẩm
+Browser --> Admin: Hiển thị form
+
+Admin -> Browser: Nhập thông tin sản phẩm
+note right of Admin
+  - Tên sản phẩm
+  - Mô tả
+  - Giá
+  - Danh mục
+  - Thương hiệu
+  - Hình ảnh
+  - Biến thể (màu, size, số lượng)
+end note
+
+Admin -> Browser: Upload hình ảnh
+Browser -> Media: Upload images
+Media -> Media: Resize & Optimize
+Media --> Browser: Image URLs
+
+Admin -> Browser: Click "Lưu sản phẩm"
+Browser -> ProductCtrl: POST /admin/products
+
+ProductCtrl -> ProductCtrl: validate(request)
+
+alt Validation thất bại
+    ProductCtrl --> Browser: Validation errors
+    Browser --> Admin: Hiển thị lỗi
+else Validation thành công
+    ProductCtrl -> ProductSvc: createProduct(data)
+    
+    ProductSvc -> ProductSvc: generateSlug(name)
+    ProductSvc -> DB: Insert Product
+    DB --> ProductSvc: Product ID
+    
+    loop Mỗi biến thể
+        ProductSvc -> ProductSvc: generateSKU()
+        ProductSvc -> DB: Insert ProductVariant
+    end
+    
+    ProductSvc -> Media: attachMedia(productId, images)
+    Media -> DB: Save media relations
+    
+    ProductSvc --> ProductCtrl: Product created
+    
+    ProductCtrl --> Browser: Redirect to product list
+    Browser --> Admin: "Thêm sản phẩm thành công!"
+end
+
+@enduml

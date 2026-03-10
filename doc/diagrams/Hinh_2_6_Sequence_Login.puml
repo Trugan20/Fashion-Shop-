@@ -1,0 +1,52 @@
+@startuml Hinh_2_6_SequenceDiagram_Login
+!theme plain
+title Hình 2.6: Biểu đồ tuần tự - Quy trình đăng nhập hệ thống
+
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+actor "Người dùng" as User
+participant "Browser" as Browser
+participant "AuthController" as Auth
+participant "UserService" as Service
+database "Database" as DB
+
+User -> Browser: Truy cập trang đăng nhập
+Browser -> Auth: GET /login
+Auth --> Browser: Hiển thị form đăng nhập
+Browser --> User: Form đăng nhập
+
+User -> Browser: Nhập email, mật khẩu
+Browser -> Auth: POST /login (email, password)
+
+Auth -> Service: authenticate(email, password)
+Service -> DB: findByEmail(email)
+DB --> Service: User data
+
+alt Email không tồn tại
+    Service --> Auth: null
+    Auth --> Browser: Error: "Email không tồn tại"
+    Browser --> User: Hiển thị lỗi
+else Email tồn tại
+    Service -> Service: verifyPassword(password, hash)
+    
+    alt Mật khẩu sai
+        Service --> Auth: false
+        Auth --> Browser: Error: "Mật khẩu không đúng"
+        Browser --> User: Hiển thị lỗi
+    else Mật khẩu đúng
+        alt Tài khoản bị khóa
+            Service --> Auth: AccountLocked
+            Auth --> Browser: Error: "Tài khoản bị khóa"
+            Browser --> User: Hiển thị lỗi
+        else Tài khoản hoạt động
+            Service -> Service: createSession(user)
+            Service --> Auth: SessionToken
+            Auth -> Auth: Lưu session
+            Auth --> Browser: Redirect to Dashboard
+            Browser --> User: Trang chủ (đã đăng nhập)
+        end
+    end
+end
+
+@enduml
